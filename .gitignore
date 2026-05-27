@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ChromaDB vector store
+.chroma_db/
+
+# Database generated at runtime
+db/repair_log.db
+
+# OS
+.DS_Store
+Thumbs.db

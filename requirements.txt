@@ -1,0 +1,10 @@
+flask>=3.0
+flask-cors>=4.0
+gradio>=4.0
+langchain>=0.3
+langchain-community>=0.3
+langchain-openai>=0.2
+langchain-ollama>=0.2
+chromadb>=0.5
+sentence-transformers>=3.0
+requests>=2.31

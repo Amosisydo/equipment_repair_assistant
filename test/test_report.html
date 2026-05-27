@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设备故障报修智能助手 — 测试报告</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', Arial, sans-serif; background: #f5f7fa; color: #333; padding: 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  .subtitle { color: #666; margin-bottom: 24px; font-size: 14px; }
+  .summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 28px; }
+  .summary-card { background: #fff; border-radius: 10px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .summary-card .num { font-size: 32px; font-weight: 700; }
+  .summary-card .label { font-size: 13px; color: #888; margin-top: 4px; }
+  .card-pass .num { color: #22c55e; }
+  .card-fail .num { color: #ef4444; }
+  .card-error .num { color: #f59e0b; }
+  .card-rate .num { color: #3b82f6; }
+  .card-time .num { color: #8b5cf6; font-size: 24px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  th { background: #f8fafc; padding: 10px 14px; text-align: left; font-weight: 600; font-size: 13px; color: #555; border-bottom: 2px solid #e2e8f0; }
+  td { padding: 8px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+  .module-header td { background: #eef2ff; font-size: 14px; padding: 10px 14px; }
+  tr.pass td:nth-child(3) { color: #22c55e; font-weight: 600; }
+  tr.fail td:nth-child(3) { color: #ef4444; font-weight: 600; }
+  tr.error td:nth-child(3) { color: #f59e0b; font-weight: 600; }
+  .error-detail { margin-top: 4px; }
+  .error-detail pre { background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; padding: 8px; font-size: 12px; white-space: pre-wrap; }
+  details { margin-top: 4px; }
+  details summary { cursor: pointer; color: #666; font-size: 12px; }
+  details pre { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px; font-size: 11px; max-height: 200px; overflow: auto; }
+  .bar { height: 8px; border-radius: 4px; background: #e2e8f0; margin-top: 16px; margin-bottom: 28px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #22c55e, #3b82f6); transition: width .5s; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>&#127991; 设备故障报修智能助手 — 测试报告</h1>
+  <div class="subtitle">生成时间: 2026-05-27 11:55:17 | 测试环境: Python 3.10.7 | 平台: win32</div>
+
+  <div class="summary">
+    <div class="summary-card card-pass">
+      <div class="num">82</div>
+      <div class="label">通过</div>
+    </div>
+    <div class="summary-card card-fail">
+      <div class="num">4</div>
+      <div class="label">失败</div>
+    </div>
+    <div class="summary-card card-error">
+      <div class="num">0</div>
+      <div class="label">错误</div>
+    </div>
+    <div class="summary-card card-rate">
+      <div class="num">95.3%</div>
+      <div class="label">通过率</div>
+    </div>
+    <div class="summary-card card-time">
+      <div class="num">1675.65s</div>
+      <div class="label">总耗时</div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="bar-fill" style="width:95.3%"></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30px"></th>
+        <th>测试用例</th>
+        <th style="width:80px">状态</th>
+        <th style="width:90px">耗时</th>
+        <th>详细信息</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr class="module-header">
+            <td colspan="5"><strong>意图识别模块</strong> (28 个测试)</td>
+        </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_ask_knowledge_reason</td>
+                <td>PASS</td>
+                <td>3.33ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_ask_knowledge_solution</td>
+                <td>PASS</td>
+                <td>0.03ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_ask_knowledge_steps</td>
+                <td>PASS</td>
+                <td>0.63ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_empty_input</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_extract_equipment_name</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_extract_fault_description</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_extract_location</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_greeting_hello</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_greeting_hi</td>
+                <td>PASS</td>
+                <td>0.03ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_greeting_morning</td>
+                <td>PASS</td>
+                <td>0.03ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_mixed_intent_with_greeting</td>
+                <td>PASS</td>
+                <td>0.03ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_other_irrelevant</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_query_status_explicit</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_query_status_progress</td>
+                <td>PASS</td>
+                <td>0.03ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_abnormal_sound</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_explicit</td>
+                <td>PASS</td>
+                <td>0.03ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_freeze</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_leak</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_malfunction</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_overheat</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_smoke</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_report_fault_trip</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_route_ask_knowledge</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_route_greeting</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_route_other</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_route_query_status</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_route_report_fault</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestIntentRouter.test_very_long_input</td>
+                <td>PASS</td>
+                <td>0.17ms</td>
+                <td></td>
+            </tr>
+        <tr class="module-header">
+            <td colspan="5"><strong>RAG 知识库模块</strong> (9 个测试)</td>
+        </tr>
+            <tr class="fail">
+                <td>FAIL</td>
+                <td>TestRAGEngine.test_chunk_text_handles_varied_content</td>
+                <td>FAIL</td>
+                <td>0.21ms</td>
+                <td><div class="error-detail">  <pre></pre>  <details><summary>完整 Traceback</summary>    <pre>Traceback (most recent call last):
+  File "F:\my_claude_projects\equipment_repair_assistant\test\run_tests.py", line 67, in run_single_test
+    getattr(obj, method_name)()
+  File "F:\my_claude_projects\equipment_repair_assistant\test\test_rag_engine.py", line 51, in test_chunk_text_handles_varied_content
+    assert len(chunks) >= 3
+AssertionError
+</pre>  </details></div></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestRAGEngine.test_chunk_text_not_empty</td>
+                <td>PASS</td>
+                <td>0.06ms</td>
+                <td></td>
+            </tr>
+            <tr class="fail">
+                <td>FAIL</td>
+                <td>TestRAGEngine.test_chunk_text_splits_long_sections</td>
+                <td>FAIL</td>
+                <td>0.13ms</td>
+                <td><div class="error-detail">  <pre></pre>  <details><summary>完整 Traceback</summary>    <pre>Traceback (most recent call last):
+  File "F:\my_claude_projects\equipment_repair_assistant\test\run_tests.py", line 67, in run_single_test
+    getattr(obj, method_name)()
+  File "F:\my_claude_projects\equipment_repair_assistant\test\test_rag_engine.py", line 46, in test_chunk_text_splits_long_sections
+    assert any(len(c) <= 600 for c in chunks)
+AssertionError
+</pre>  </details></div></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestRAGEngine.test_chunk_text_with_comment</td>
+                <td>PASS</td>
+                <td>0.04ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestRAGEngine.test_fallback_answer_contains_chunks</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestRAGEngine.test_fallback_answer_has_suggestion</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestRAGEngine.test_query_repair_status_has_expected_fields</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestRAGEngine.test_query_returns_fallback_when_no_results</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestRAGEngine.test_retrieve_returns_empty_when_not_ready</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+        <tr class="module-header">
+            <td colspan="5"><strong>多轮对话管理</strong> (24 个测试)</td>
+        </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_confirmation_accept</td>
+                <td>PASS</td>
+                <td>7.47ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_confirmation_invalid_input</td>
+                <td>PASS</td>
+                <td>0.04ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_confirmation_restart</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_extract_equipment_from_text</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_extract_level_from_text</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_extract_location_from_text</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_extract_reporter_from_text</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_get_or_create_session_auto_id</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_get_or_create_session_existing</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_get_or_create_session_new</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_get_session_nonexistent</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_greeting_response</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_knowledge_query_routes_to_rag</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_other_response</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_report_fault_all_fields</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_report_fault_empty_input</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_report_fault_init</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="fail">
+                <td>FAIL</td>
+                <td>TestDialogueManager.test_report_fault_step_by_step</td>
+                <td>FAIL</td>
+                <td>0.05ms</td>
+                <td><div class="error-detail">  <pre></pre>  <details><summary>完整 Traceback</summary>    <pre>Traceback (most recent call last):
+  File "F:\my_claude_projects\equipment_repair_assistant\test\run_tests.py", line 67, in run_single_test
+    getattr(obj, method_name)()
+  File "F:\my_claude_projects\equipment_repair_assistant\test\test_dialogue_manager.py", line 125, in test_report_fault_step_by_step
+    assert r5["state"] in ("confirming", "completed")
+AssertionError
+</pre>  </details></div></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_save_record_creates_ticket</td>
+                <td>PASS</td>
+                <td>5.72ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueManager.test_status_query_routes_to_rag</td>
+                <td>PASS</td>
+                <td>0.03ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueState.test_add_turn</td>
+                <td>PASS</td>
+                <td>0.01ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueState.test_history_truncation</td>
+                <td>PASS</td>
+                <td>0.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueState.test_initial_state</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestDialogueState.test_to_dict</td>
+                <td>PASS</td>
+                <td>0.0ms</td>
+                <td></td>
+            </tr>
+        <tr class="module-header">
+            <td colspan="5"><strong>Flask API 接口</strong> (17 个测试)</td>
+        </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_ask_knowledge</td>
+                <td>PASS</td>
+                <td>23.38ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_empty_message_returns_400</td>
+                <td>PASS</td>
+                <td>0.49ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_greeting</td>
+                <td>PASS</td>
+                <td>0.69ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_history_grows</td>
+                <td>PASS</td>
+                <td>1.13ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_intent_label_present</td>
+                <td>PASS</td>
+                <td>0.6ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_invalid_json</td>
+                <td>PASS</td>
+                <td>0.37ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_missing_message_returns_400</td>
+                <td>PASS</td>
+                <td>0.38ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_non_ascii</td>
+                <td>PASS</td>
+                <td>0.54ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_query_status</td>
+                <td>PASS</td>
+                <td>0.71ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_report_fault</td>
+                <td>PASS</td>
+                <td>0.55ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_returns_session_id</td>
+                <td>PASS</td>
+                <td>0.56ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_chat_very_long_message</td>
+                <td>PASS</td>
+                <td>57.33ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_index_endpoint_returns_message</td>
+                <td>PASS</td>
+                <td>1675499.02ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_reset_creates_new_session</td>
+                <td>PASS</td>
+                <td>0.65ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_reset_without_session_returns_400</td>
+                <td>PASS</td>
+                <td>0.42ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_status_has_required_keys</td>
+                <td>PASS</td>
+                <td>0.36ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestFlaskAPI.test_status_returns_200</td>
+                <td>PASS</td>
+                <td>0.31ms</td>
+                <td></td>
+            </tr>
+        <tr class="module-header">
+            <td colspan="5"><strong>性能基准测试</strong> (8 个测试)</td>
+        </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestPerformance.test_api_chat_latency_rule_mode</td>
+                <td>PASS</td>
+                <td>21.3ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestPerformance.test_api_status_latency</td>
+                <td>PASS</td>
+                <td>8.33ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestPerformance.test_chunking_speed</td>
+                <td>PASS</td>
+                <td>11.91ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestPerformance.test_dialogue_full_flow</td>
+                <td>PASS</td>
+                <td>2.24ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestPerformance.test_entity_extraction_speed</td>
+                <td>PASS</td>
+                <td>0.49ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestPerformance.test_fallback_answer_speed</td>
+                <td>PASS</td>
+                <td>0.23ms</td>
+                <td></td>
+            </tr>
+            <tr class="pass">
+                <td>PASS</td>
+                <td>TestPerformance.test_intent_router_throughput</td>
+                <td>PASS</td>
+                <td>3.98ms</td>
+                <td></td>
+            </tr>
+            <tr class="fail">
+                <td>FAIL</td>
+                <td>TestPerformance.test_multi_session_isolation</td>
+                <td>FAIL</td>
+                <td>0.28ms</td>
+                <td><div class="error-detail">  <pre></pre>  <details><summary>完整 Traceback</summary>    <pre>Traceback (most recent call last):
+  File "F:\my_claude_projects\equipment_repair_assistant\test\run_tests.py", line 67, in run_single_test
+  File "F:\my_claude_projects\equipment_repair_assistant\test\test_performance.py", line 110, in test_multi_session_isolation
+    self.dm.process(sid_a, f"msg{i}", "greeting", {})
+AssertionError
+</pre>  </details></div></td>
+            </tr>
+    </tbody>
+  </table>
+
+  <div class="subtitle" style="margin-top:24px; text-align:center; color:#999; font-size:12px;">
+    设备故障报修智能引导助手 · 测试报告 · 自动生成
+  </div>
+</div>
+</body>
+</html>
